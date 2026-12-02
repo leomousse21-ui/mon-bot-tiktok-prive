@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: tiktok-telegram-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:api --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: WEBHOOK_URL
+        sync: false
+      - key: ALLOWED_USER_IDS
+        sync: false
+      - key: MAX_FILE_MB
+        value: "45"
